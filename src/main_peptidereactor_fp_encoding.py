@@ -9,7 +9,7 @@ from sklearn.metrics import f1_score, make_scorer, matthews_corrcoef
 from sklearn.model_selection import GridSearchCV, RepeatedStratifiedKFold
 from sklearn.pipeline import Pipeline
 
-from src.common import get_fp_by_name, load_aminoseqs_from_file
+from common import get_fp_by_name, load_aminoseqs_from_file
 
 
 def load_datasets() -> dict[str, tuple[list[str], np.ndarray]]:
@@ -34,7 +34,7 @@ def get_repeated_kfold_score(mols: np.array, y: np.array) -> float:
     f1_values = []
 
     cv = RepeatedStratifiedKFold(n_splits=5, n_repeats=10, random_state=42)
-    for i, (train_index, test_index) in enumerate(cv.split(mols, y)):
+    for train_index, test_index in cv.split(mols, y):
         mols_train = mols[train_index]
         mols_test = mols[test_index]
         y_train = y[train_index]

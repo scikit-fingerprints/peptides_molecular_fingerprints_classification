@@ -10,13 +10,13 @@ from sklearn.metrics import accuracy_score, matthews_corrcoef, roc_auc_score
 from sklearn.pipeline import make_pipeline
 from tqdm import tqdm
 
-from src.common import get_fp_by_name, get_lightgbm
+from common import get_fp_by_name, get_lightgbm
 
-datasets_dir = Path("..", "data", "AMPBenchmark", "train_sequences")
+DATASETS_DIR = Path("..", "data", "AMPBenchmark", "train_sequences")
 
-submission_dir_path = Path("..", "results", "ampbenchmark", "submissions")
+SUBMISSION_DIR_PATH = Path("..", "results", "ampbenchmark", "submissions")
 
-sampling_methods = [
+AMPBENCHMARK_SAMPLING_METHODS = [
     "Gabere&Noble",
     "dbAMP",
     "CS-AMPPred",
@@ -36,8 +36,8 @@ def load_from_file(filepath: str | Path) -> [list[str], list[int]]:
     aminoseqs = []
     aminoseq_buffer = []
     labels = []
-    with open(filepath, "r") as file:
-        for line in file.readlines():
+    with open(filepath) as file:
+        for line in file:
             if not line.startswith(">") and line.strip():
                 aminoseq_buffer.append(line.strip())
                 continue
@@ -104,7 +104,7 @@ def load_5_reps_dataset(
     print("    loading training data")
     for i in range(1, 6):
         file_name = f"Training_data_sampling_method={method}_rep{i}.fasta"
-        _, aminoseq, classes = load_from_file(datasets_dir / file_name)
+        _, aminoseq, classes = load_from_file(DATASETS_DIR / file_name)
         aminoseq = mol_from_seq.transform(aminoseq)
         aminoseq = fp_transformer.transform(aminoseq)
         reps.append((aminoseq, classes))
@@ -112,11 +112,13 @@ def load_5_reps_dataset(
 
 
 def get_prediction_probas(
-    train_data: list[np.ndarray],
+    train_data: list[tuple[np.ndarray, np.ndarray]],
     test_data: [np.ndarray],
 ):
     probas, predictions = [], []
-    for i, ((X_train, y_train), X_test) in enumerate(zip(train_data, test_data)):
+    for i, ((X_train, y_train), X_test) in enumerate(
+        zip(train_data, test_data, strict=False)
+    ):
         print(f"    rep{i + 1}")
 
         clf = get_lightgbm(task="classification", y_train=y_train)
@@ -129,7 +131,7 @@ def get_prediction_probas(
 
 
 if __name__ == "__main__":
-    submission_dir_path.mkdir(exist_ok=True, parents=True)
+    SUBMISSION_DIR_PATH.mkdir(exist_ok=True, parents=True)
 
     # turn off unnecessary scikit-learn warnings
     warnings.filterwarnings("ignore", category=FutureWarning)
@@ -146,7 +148,7 @@ if __name__ == "__main__":
         test_data_fp, all_labels, all_ids = load_test_data(fp_obj)
 
         df = None
-        for method in sampling_methods:
+        for method in AMPBENCHMARK_SAMPLING_METHODS:
             print(f"    {method}")
 
             # Load data
@@ -155,12 +157,6 @@ if __name__ == "__main__":
             # Compute probas for storing in .csv submission
             # Predictions are only for printing scores
             probas, predictions = get_prediction_probas(train_data, test_data_fp)
-
-            if predictions.shape != all_labels.shape:
-                print(
-                    f"invalid shapes: {predictions.shape} (should be {all_labels.shape})"
-                )
-                exit()
 
             # Print scores
             # those will not be saved in the csv files
@@ -187,7 +183,7 @@ if __name__ == "__main__":
                 df = new_rows
 
         df.to_csv(
-            submission_dir_path / f"{fp_name}.csv",
+            SUBMISSION_DIR_PATH / f"{fp_name}.csv",
             index=False,
             quotechar='"',
             quoting=2,

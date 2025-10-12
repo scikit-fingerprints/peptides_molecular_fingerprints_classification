@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 from skfp.preprocessing import MolFromAminoseqTransformer
 
-from src.common import evaluate, train_fp_model
+from common import evaluate, train_fp_model
 
 
 def load_datasets() -> dict[str, tuple[list[str], list[str], np.ndarray, np.ndarray]]:

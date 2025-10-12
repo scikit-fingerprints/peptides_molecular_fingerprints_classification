@@ -2,23 +2,13 @@ import warnings
 
 import numpy as np
 from rdkit.Chem import Mol
-from skfp.datasets.lrgb import (
-    load_lrgb_mol_splits,
-    load_peptides_func,
-    load_peptides_struct,
-)
-from skfp.metrics import (
-    extract_pos_proba,
-    multioutput_auprc_score,
-    multioutput_mean_absolute_error,
-)
+from skfp.datasets.lrgb import (load_lrgb_mol_splits, load_peptides_func,
+                                load_peptides_struct)
+from skfp.metrics import (extract_pos_proba, multioutput_auprc_score,
+                          multioutput_mean_absolute_error)
 from skfp.preprocessing import MolFromSmilesTransformer
-from sklearn.ensemble import (
-    ExtraTreesClassifier,
-    ExtraTreesRegressor,
-    RandomForestClassifier,
-    RandomForestRegressor,
-)
+from sklearn.ensemble import (ExtraTreesClassifier, ExtraTreesRegressor,
+                              RandomForestClassifier, RandomForestRegressor)
 from tqdm import tqdm
 
 from src.common import get_fp_by_name

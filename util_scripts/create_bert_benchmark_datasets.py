@@ -17,13 +17,13 @@ def load_dataset_fasta(dataset_name: str) -> str:
     with open(
         f"../data/BERT_AMP_benchmark/original_datasets/{dataset_name}/{dataset_name.lower()}_amps.fa"
     ) as file:
-        fasta_pos = [line.strip() for line in file.readlines() if line.strip()]
+        fasta_pos = [line.strip() for line in file if line.strip()]
         fasta_pos = "\n".join(fasta_pos)
 
     with open(
         f"../data/BERT_AMP_benchmark/original_datasets/{dataset_name}/{dataset_name.lower()}_nonamps.fa"
     ) as file:
-        fasta_neg = [line.strip() for line in file.readlines() if line.strip()]
+        fasta_neg = [line.strip() for line in file if line.strip()]
         fasta_neg = "\n".join(fasta_neg)
 
     fasta = fasta_pos + "\n" + fasta_neg
@@ -51,7 +51,7 @@ def run_cdhit_train_filtering(train_fasta: str, test_fasta: str) -> str:
         "-c", "0.4",
         "-n", "2",
         "-T", "0",
-    ])
+    ], check=False)
     # fmt: on
 
     with open(f"{tmp_dir_name}/train_filtered.fa") as file:

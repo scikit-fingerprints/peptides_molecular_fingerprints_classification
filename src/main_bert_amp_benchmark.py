@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 from skfp.preprocessing import MolFromAminoseqTransformer
 
-from src.common import evaluate, print_df_with_tabs, train_fp_model
+from common import evaluate, print_df_with_tabs, train_fp_model
 
 BERT_AMP_BENCHMARK_DATASET_NAMES = [
     "ADAPTABLE",

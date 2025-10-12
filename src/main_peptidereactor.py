@@ -8,8 +8,9 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import f1_score, make_scorer, matthews_corrcoef
 from sklearn.model_selection import GridSearchCV, RepeatedStratifiedKFold
 from sklearn.pipeline import Pipeline
+from tqdm import tqdm
 
-from src.common import get_fp_by_name, load_aminoseqs_from_file
+from common import get_fp_by_name, load_aminoseqs_from_file
 
 
 def load_datasets() -> dict[str, tuple[list[str], np.ndarray]]:
@@ -36,7 +37,7 @@ def get_repeated_kfold_score(mols: np.array, y: np.array, fp_name: str) -> float
     f1_values = []
 
     cv = RepeatedStratifiedKFold(n_splits=5, n_repeats=10, random_state=42)
-    for i, (train_index, test_index) in enumerate(cv.split(mols, y)):
+    for train_index, test_index in tqdm(cv.split(mols, y), total=50):
         mols_train = mols[train_index]
         mols_test = mols[test_index]
         y_train = y[train_index]
@@ -47,15 +48,15 @@ def get_repeated_kfold_score(mols: np.array, y: np.array, fp_name: str) -> float
 
         pipeline = Pipeline([("fp", fp_cls), ("clf", clf)])
         params_grid = {f"fp__{k}": v for k, v in fp_params_grid.items()}
-        cv = GridSearchCV(
+        grid_search_cv = GridSearchCV(
             estimator=pipeline,
             param_grid=params_grid,
             scoring=make_scorer(matthews_corrcoef),
             cv=5,
         )
-        cv.fit(mols_train, y_train)
+        grid_search_cv.fit(mols_train, y_train)
 
-        y_pred = cv.predict(mols_test)
+        y_pred = grid_search_cv.predict(mols_test)
 
         f1 = f1_score(y_test, y_pred)
         f1_values.append(f1)

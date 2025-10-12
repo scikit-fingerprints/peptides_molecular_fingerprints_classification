@@ -7,7 +7,7 @@ from rdkit.Chem import Mol
 from skfp.preprocessing import MolFromAminoseqTransformer
 from sklearn.model_selection import train_test_split
 
-from src.common import evaluate, print_df_with_tabs, train_fp_model
+from common import evaluate, print_df_with_tabs, train_fp_model
 
 
 def load_datasets() -> list[
@@ -138,6 +138,6 @@ if __name__ == "__main__":
 
         results = pd.DataFrame(results)
         results[metrics_names] = results[metrics_names].round(3)
-        results = results[["dataset_name"] + metrics_names]
+        results = results["dataset_name", *metrics_names]
         print_df_with_tabs(results)
         print("\n")

@@ -1,14 +1,11 @@
 # Molecular Fingerprints Are Strong Models for Peptide Function Prediction
 
-Code for paper "Molecular Fingerprints Are Strong Models for Peptide Function Prediction" J. Adamczyk, P. Ludynia, W. Czech,
-from AGH ML & Chemoinformatics Group.
-
-Preprint is available [on Arxiv](https://arxiv.org/abs/2501.17901).
+Code for paper "Molecular Fingerprints Are Strong Models for Peptide Function Prediction".
 
 ### Setup
 
-Dependencies are installed with Poetry. You can install exact versions used from `poetry.lock`
-by running `poety sync` in fresh Python 3.11 virtual environment.
+Dependencies are installed with uv. You can install exact versions used from `uv.lock`
+by running `uv sync` in fresh Python 3.11 virtual environment.
 
 To ensure you have everything set up, you can also run `make setup`. All datasets used are
 already included in the `data` directory.
@@ -26,7 +23,7 @@ To obtain results on benchmarks in the main paper body, run:
    - upload it to [AMPBenchmark web server](https://biogenies.info/AMPBenchmark/)
    - download result from "Impact of the sampling method" tab
 6. AutoPeptideML benchmark of Fernandez-Diaz et al.: `python src/main_autopeptideml.py`
-7. PeptideReactor benchmark of Späanig et al.:
+7. PeptideReactor benchmark of Spänig et al.:
    - run `python src/main_peptidereactor.py`
    - run `python src/main_peptidereactor_fp_encoding.py`
    - result files will be created in `results` directory

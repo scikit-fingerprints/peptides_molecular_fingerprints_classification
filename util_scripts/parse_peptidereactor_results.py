@@ -51,7 +51,9 @@ if __name__ == "__main__":
 
     print("\n")
     print("Encoding\tAvg rank")
-    for encoding, rank in zip(df_avg_ranks["Encoding"], df_avg_ranks["rank"]):
+    for encoding, rank in zip(
+        df_avg_ranks["Encoding"], df_avg_ranks["rank"], strict=False
+    ):
         print(encoding, "\t", rank)
 
     df = df[["Encoding", "F1"]]
@@ -64,7 +66,7 @@ if __name__ == "__main__":
 
     print("\n")
     print("Encoding\tAvg F1")
-    for idx, row in df_f1.iterrows():
+    for _, row in df_f1.iterrows():
         encoding = row["Encoding"]
         f1_mean = row["F1_mean"]
         f1_std = row["F1_std"]
