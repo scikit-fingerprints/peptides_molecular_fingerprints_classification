@@ -5,18 +5,32 @@ description = "Peptide function prediction (classification) using molecular fing
 authors = [{ name = "anonymous" }]
 license = { text = "MIT" }
 
-requires-python = ">=3.11,<3.12"
+requires-python = ">=3.12,<3.13"
 
 dependencies = [
-    "lightgbm==4.5.0",
-    "matplotlib==3.10.0",
-    "notebook>=7.4.4",
+    "accelerate==1.12.0",
+    "datasets==4.5.0",
+    "esm==3.2.3",
+    "lightgbm==4.6.0",
+    "matplotlib==3.10.8",
+    "notebook==7.5.1",
     "openpyxl==3.1.5",
-    "scikit-fingerprints==1.12.0",
+    "pyarrow==22.0.0",
+    "scikit-fingerprints==1.18.0",
+    "scikit-learn==1.8.0",
+    "sentence-transformers==5.2.0",
+    "setuptools==80.9.0", # required for PyArrow to work correctly
+    "torch==2.9.1",
+    "transformers==4.47.1",
 ]
 
 [dependency-groups]
 dev = [
     "pre-commit",
     "ruff",
+]
+
+[tool.uv]
+override-dependencies = [
+    "numba; sys_platform == 'never'",  # problems with llvmlite, we don't use it anyway
 ]

@@ -1,0 +1,28 @@
+import pandas as pd
+
+from baselines_esm.utils import train_esm_model
+from common_utils import evaluate
+from data_loading.autopeptideml import load_autopeptideml_datasets
+
+if __name__ == "__main__":
+    datasets = load_autopeptideml_datasets()
+
+    all_metrics = []
+    for dataset_name, (seqs_train, seqs_test, y_train, y_test) in datasets.items():
+        print(dataset_name)
+
+        model = train_esm_model(seqs_train, y_train)
+        metrics = evaluate(model, seqs_test, y_test)
+
+        for name, value in metrics.items():
+            print(f"\t{name}: {value:.3f}")
+        print()
+
+        all_metrics.append(metrics)
+
+    print("Overall metrics:")
+    all_metrics = pd.DataFrame(all_metrics)
+    for name in all_metrics:
+        mean = all_metrics[name].mean()
+        std = all_metrics[name].std()
+        print(f"{name}: {mean:.3f} +- {std:.3f}")

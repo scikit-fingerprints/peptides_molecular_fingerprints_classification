@@ -9,6 +9,7 @@ ignore = [
     # groups
     "ANN",  # use mypy for annotations
     "COM",  # turn off weird comma rules
+    "D",    # code is documented with comments
     "EM",   # string messages for exceptions
     "FA",   # use typing imports
     "FBT",  # bool arguments
@@ -20,17 +21,6 @@ ignore = [
     "N802",
     "N803",
     "N806",
-
-    # docstrings - we tailor rules to our own convention
-    "D100",  # no module docstrings
-    "D104",  # no package docstrings
-    "D107",  # no __init__ docstrings
-    "D200",  # always multiline docstrings
-    "D203",  # prefer D211, no blank line between docstring and code
-    "D205",  # no blank line between summary and description
-    "D212",  # start docstrings on second line
-    "D213",  # start docs on next line
-    "D413",  # no empty line after last docstring section
 
     # various other things
     "B028",     # simple warnings
@@ -52,6 +42,8 @@ ignore = [
     "PERF203",  # `try`-`except` within a loop incurs performance overhead
     "PD015",    # allow pd.merge()
     "PD011",    # allow .values
+    "S101",     # assert
+    "S110",     # catch-all except
     "S603",     # allow process execution
     "S607",     # allow process execution
     "S112",     # ignore some exceptions
