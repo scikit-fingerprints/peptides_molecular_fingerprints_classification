@@ -7,7 +7,7 @@ ArXiv preprint: https://arxiv.org/abs/2501.17901
 ## Setup
 
 Dependencies are installed with uv. You can install exact versions used from `uv.lock`
-by running `uv sync` in fresh Python 3.11 virtual environment.
+by running `uv sync` in fresh Python 3.12 virtual environment.
 
 To ensure you have everything set up, you can also run `make setup`. All datasets used are
 already included in the `data` directory.
